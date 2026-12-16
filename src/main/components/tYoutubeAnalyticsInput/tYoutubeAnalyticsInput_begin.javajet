@@ -39,10 +39,16 @@
 	keepClientName = keepClientName != null && keepClientName.isEmpty() == false ? keepClientName : "\"\"";
     List<IMetadataColumn> listColumns = null;
     IConnection conn = null;
-    if (node.getOutgoingConnections().size() > 0) {
-        conn = node.getOutgoingConnections().get(0);
-        IMetadataTable metadata = conn.getMetadataTable();
-        listColumns = metadata.getListColumns();
+    // the first data flow (trigger connections like OnComponentOk have no row)
+    for (IConnection c : node.getOutgoingConnections()) {
+        if (c.getLineStyle().hasConnectionCategory(IConnectionCategory.DATA)) {
+            conn = c;
+            IMetadataTable metadata = conn.getMetadataTable();
+            if (metadata != null) {
+                listColumns = metadata.getListColumns();
+            }
+            break;
+        }
     }
     boolean dieOnError = "true".equals(ElementParameterParser.getValue(node, "__DIE_ON_ERROR__"));
     String clientSecretFile = ElementParameterParser.getValue(node, "__CLIENT_SECRET_FILE__");
@@ -133,8 +139,10 @@
 		} // try catch
 		// next row from results
 		java.util.List<Object> dataset_<%=cid%> = <%=cid%>.getNextDataset();
+<%	if (conn != null) { %>
 		// create a new row, thats avoid the need of setting attributes to null
 		<%=conn.getName()%> = new <%=conn.getName()%>Struct();
+<%	} %>
 <%	int index = 0;
     if (listColumns != null && conn != null) {
         for (IMetadataColumn col : listColumns) {
