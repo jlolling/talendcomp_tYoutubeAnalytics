@@ -36,7 +36,7 @@ public class TestYoutube {
 		row1Struct row1 = null;
 		// start creating client
 		de.jlo.talendcomp.youtubeanalytics.YoutubeAnalyticsInput tYoutubeAnalyticsInput_1 = de.jlo.talendcomp.youtubeanalytics.YoutubeAnalyticsInput
-				.getFromCache("/Data/Talend/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json"
+				.getFromCache("/Users/jlolling/development/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json"
 						+ "" + "tYoutubeAnalyticsInput_1" + jobName);
 		if (tYoutubeAnalyticsInput_1 == null) {
 			tYoutubeAnalyticsInput_1 = new de.jlo.talendcomp.youtubeanalytics.YoutubeAnalyticsInput();
@@ -46,7 +46,7 @@ public class TestYoutube {
 			tYoutubeAnalyticsInput_1
 					.setAccountEmail("jan.lolling@gmail.com");
 			tYoutubeAnalyticsInput_1
-					.setClientSecretFile("/Data/Talend/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json");
+					.setClientSecretFile("/Users/jlolling/development/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json");
 			tYoutubeAnalyticsInput_1.setTimeoutInSeconds(240);
 			tYoutubeAnalyticsInput_1.setTimeOffsetMillisToPast(10000);
 			try {
@@ -61,7 +61,7 @@ public class TestYoutube {
 					tYoutubeAnalyticsInput_1);
 			de.jlo.talendcomp.youtubeanalytics.YoutubeAnalyticsInput
 					.putIntoCache(
-							"/Data/Talend/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json"
+							"/Users/jlolling/development/testdata/ga/config/client_secret_503880615382-n8ti68l59e04hpuvljrbe6hml9ov5jch.apps.googleusercontent.com.json"
 									+ ""
 									+ "tYoutubeAnalyticsInput_1"
 									+ jobName, tYoutubeAnalyticsInput_1);
